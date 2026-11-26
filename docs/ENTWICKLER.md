@@ -1,6 +1,6 @@
 # FotoRahmen – Entwicklerdokumentation
 
-> © 2026 Stefan J. Kaiser · Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026 · Lizenz: GNU GPL v3
+> © 2026 Stefan J. Kaiser · Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026 · Lizenz: PolyForm Noncommercial 1.0.0
 
 Dieses Dokument beschreibt Aufbau, Abläufe und Code von FotoRahmen, damit später Änderungen sicher vorgenommen werden können.
 
@@ -14,7 +14,7 @@ Dieses Dokument beschreibt Aufbau, Abläufe und Code von FotoRahmen, damit spät
 |---|---|
 | Sprache | Python 3.12 (läuft ab 3.10) |
 | Oberfläche | Tkinter/ttk (in Python enthalten), dunkles Theme im Stil von Capture One (`theme.py`) |
-| Bildverarbeitung | Pillow; numpy + tifffile + imagecodecs für 16-Bit-TIFF; pillow-heif für HEIC |
+| Bildverarbeitung | Pillow; numpy + tifffile + imagecodecs für 16-Bit-TIFF; pi-heif für HEIC (nur Lesen) |
 | Drag & Drop | tkinterdnd2 (optional – ohne das Paket startet die App ohne Drag & Drop) |
 | Verpackung | PyInstaller → Windows: eine `.exe` (`--onefile`), macOS: `.app`-Bundle |
 | Automatischer Build | GitHub Actions (`.github/workflows/build.yml`) |
@@ -46,7 +46,7 @@ FotoRahmen/
 ├── README.md              Benutzer-Anleitung
 ├── CHANGELOG.md           Änderungsprotokoll
 ├── PROMPT.md              Prompt (Original + verbessert)
-└── LICENSE                GNU GPL v3
+└── LICENSE                PolyForm Noncommercial 1.0.0
 ```
 
 ## Architektur
@@ -101,7 +101,7 @@ Quelle 16-Bit-TIFF?  ──ja──► Ziel TIFF? ──ja──► _process_hig
 ### Konstanten
 | Name | Bedeutung |
 |---|---|
-| `EXT_TO_FMT` | Endung → Pillow-Format. **Neue Eingabeformate hier eintragen.** HEIC nur, wenn `pillow_heif` geladen werden konnte. |
+| `EXT_TO_FMT` | Endung → Pillow-Format. **Neue Eingabeformate hier eintragen.** HEIC nur, wenn `pi_heif` geladen werden konnte (nur Lesen; bei „Wie Original“ wird aus HEIC ein JPEG). |
 | `INPUT_EXTS` | Menge aller lesbaren Endungen (aus `EXT_TO_FMT`). |
 | `OUTPUT_FORMATS` | Anzeigename → Endung für die Auswahl „Format“. `None` = wie Original. |
 | `EFFECT_FORMATS` | Formate mit Transparenz, für die Ecken/Schatten gelten (`PNG`, `WEBP`). |
@@ -296,7 +296,7 @@ Voraussetzung: Python **3.12** von python.org (enthält Tk). PyInstaller kann **
 | macOS | `./build_macos.sh` | `dist/FotoRahmen.app` + `dist/FotoRahmen-macOS.zip` |
 | beide (automatisch) | Push nach GitHub | Artifacts im Actions-Lauf; bei Tag `v*` zusätzlich Release |
 
-Wichtige PyInstaller-Optionen: `--windowed` (kein Konsolenfenster), `--onefile` (nur Windows), `--add-data assets` (Logo-Dateien für Fenster, Taskleiste und Werkzeugleiste), `--collect-all pillow_heif`, `--collect-submodules imagecodecs` und `--collect-all tkinterdnd2` (dynamisch geladene Bibliotheken bzw. die tkdnd-Erweiterung). Unter macOS setzt `build_macos.sh` danach in der Info.plist Erscheinungsbild, Version und Copyright und signiert die App ad-hoc neu (sonst startet sie auf Apple-Silicon-Macs nicht).
+Wichtige PyInstaller-Optionen: `--windowed` (kein Konsolenfenster), `--onefile` (nur Windows), `--add-data assets` (Logo-Dateien für Fenster, Taskleiste und Werkzeugleiste), `--collect-all pi_heif`, `--collect-submodules imagecodecs` und `--collect-all tkinterdnd2` (dynamisch geladene Bibliotheken bzw. die tkdnd-Erweiterung). Unter macOS setzt `build_macos.sh` danach in der Info.plist Erscheinungsbild, Version und Copyright und signiert die App ad-hoc neu (sonst startet sie auf Apple-Silicon-Macs nicht).
 
 Der Workflow startet die fertige EXE/App zusätzlich 15 Sekunden lang als Rauchtest.
 
@@ -327,7 +327,7 @@ Der Workflow startet die fertige EXE/App zusätzlich 15 Sekunden lang als Raucht
 |---|---|
 | macOS: „App ist beschädigt“ | Quarantäne-Attribut aus dem Download: `xattr -cr /Applications/FotoRahmen.app` |
 | Windows: SmartScreen | „Weitere Informationen“ → „Trotzdem ausführen“ |
-| HEIC fehlt in der Liste | `pillow-heif` nicht installiert/eingebunden (`--collect-all pillow_heif` beim Build) |
+| HEIC fehlt in der Liste | `pi-heif` nicht installiert/eingebunden (`--collect-all pi_heif` beim Build) |
 | 16-Bit-TIFF wird 8 Bit | `tifffile`/`imagecodecs` fehlen → Rückfall auf Pillow |
 | Einstellungen zurücksetzen | Datei `einstellungen.json` (Pfad siehe Überblick) löschen |
 | Drag & Drop fehlt (kein Hinweis in der Ordner-Kopfzeile) | `tkinterdnd2` nicht installiert bzw. beim Build nicht eingebunden (`--collect-all tkinterdnd2`) |

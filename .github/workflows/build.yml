@@ -1,4 +1,4 @@
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 name: FotoRahmen bauen
 
 # Baut bei jedem Push automatisch:
@@ -57,7 +57,7 @@ jobs:
         shell: cmd
         run: |
           python make_version_info.py
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name FotoRahmen --icon assets\icon.ico --version-file buildinfo\version_info.txt --add-data "assets;assets" --collect-all pillow_heif --collect-submodules imagecodecs --collect-all tkinterdnd2 fotorahmen.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name FotoRahmen --icon assets\icon.ico --version-file buildinfo\version_info.txt --add-data "assets;assets" --collect-all pi_heif --collect-submodules imagecodecs --collect-all tkinterdnd2 fotorahmen.py
 
       - name: Windows-EXE starten (Rauchtest)
         if: runner.os == 'Windows'

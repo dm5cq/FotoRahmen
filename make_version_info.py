@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 # -----------------------------------------------------------------------------
 """Erzeugt buildinfo/version_info.txt für PyInstaller (Windows).
 

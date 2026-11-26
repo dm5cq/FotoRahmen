@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Stefan J. Kaiser
 // Idee und Prompt: Stefan J. Kaiser
 // Umsetzung: Claude Opus 5.5 (Anthropic), 6. November 2026
-// Lizenz: GNU GPL v3 – siehe Datei LICENSE
+// Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 // -----------------------------------------------------------------------------
 //
 // Einstiegspunkt der App. Aufbau des Projekts: siehe ios/README.md.
@@ -19,7 +19,7 @@ enum AppInfo {
     static let copyright = "© 2026 Stefan J. Kaiser"
     static let idea = "Idee und Prompt: Stefan J. Kaiser"
     static let implementation = "Umsetzung: Claude Opus 5.5 (Anthropic), 3.–6. November 2026"
-    static let license = "GNU General Public License v3 (Open Source)"
+    static let license = "PolyForm Noncommercial 1.0.0 (nicht kommerziell)"
 }
 
 @main

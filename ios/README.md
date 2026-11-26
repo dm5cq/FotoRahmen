@@ -2,7 +2,7 @@
 
 Die iOS-Version von FotoRahmen 2.0 – gleiche Funktionen, gleiches dunkles Design im Stil von Capture One, gleiches Logo.
 
-> © 2026 **Stefan J. Kaiser** · Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 6. November 2026 · Lizenz: GNU GPL v3
+> © 2026 **Stefan J. Kaiser** · Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 6. November 2026 · Lizenz: PolyForm Noncommercial 1.0.0
 
 ## Funktionen (wie Desktop 2.0)
 

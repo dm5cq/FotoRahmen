@@ -1,6 +1,6 @@
 # Laufzeit-Abhängigkeiten von FotoRahmen (tkinterdnd2 = Drag & Drop, optional) (getestet mit Pillow 12.3, tifffile 2026.9)
 pillow>=11.0,<13
-pillow-heif>=0.21
+pi-heif>=0.21           # HEIC/HEIF nur lesen (BSD; libheif/libde265 LGPL, ohne GPL-x265)
 numpy>=2.0,<3
 tifffile>=2024.8.10
 imagecodecs>=2024.6.1

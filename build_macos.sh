@@ -1,5 +1,5 @@
 #!/bin/bash
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 # Baut FotoRahmen.app im Ordner dist/ (plus FotoRahmen-macOS.zip zum Weitergeben)
 # Voraussetzung: Python 3.12 oder neuer von python.org
 set -e
@@ -16,7 +16,7 @@ python3 -m PyInstaller --noconfirm --clean --windowed \
   --icon assets/icon.icns \
   --add-data "assets:assets" \
   --osx-bundle-identifier de.fotorahmen.app \
-  --collect-all pillow_heif \
+  --collect-all pi_heif \
   --collect-submodules imagecodecs \
   --collect-all tkinterdnd2 \
   fotorahmen.py

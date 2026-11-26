@@ -54,7 +54,7 @@ hinzufügen können – mit Vorschau, ohne die Originale zu verändern.
 AUSLIEFERUNG
 - Windows: eine einzige, ohne Installation lauffähige FotoRahmen.exe (64 Bit).
 - macOS: FotoRahmen.app für Apple Silicon und für Intel (je als ZIP).
-- Öffentlicher Quellcode (Python 3.12, Tkinter/ttk, Pillow, tkinterdnd2) unter der GNU GPL v3.
+- Öffentlicher Quellcode (Python 3.12, Tkinter/ttk, Pillow, tkinterdnd2) unter der PolyForm Noncommercial 1.0.0.
 - Automatischer Build über GitHub Actions inkl. Selbsttest und Starttest;
   bei Git-Tag v* ein Release mit allen Programmen.
 - Programme ohne kostenpflichtige Signatur: Anleitung für den ersten Start
@@ -72,7 +72,7 @@ QUALITÄT
 - 16-Bit-TIFF → TIFF verlustfrei in 16 Bit.
 - EXIF-Orientierung berücksichtigen (Hochformatfotos richtig herum rahmen).
 - Ausgabeformat wählbar: wie Original, JPEG, PNG, TIFF, WebP; Qualität 50–100
-  für JPEG/WebP/HEIC.
+  für JPEG/WebP (HEIC wird nur gelesen, Ausgabe dann JPEG).
 - Option „Lange Kante begrenzen auf N px“ für das fertige Bild inkl. Rahmen
   (nur verkleinern, auch für 16-Bit-TIFF ohne Verlust der Bittiefe).
 

@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 # -----------------------------------------------------------------------------
 """Erzeugt die PDF-Dokumentation docs/FotoRahmen_Dokumentation.pdf.
 
@@ -545,7 +545,7 @@ def build():
               P("Abb. 6: Tab AUSGABE – Format, Qualität, Größenbegrenzung und Dateinamen.", "caption"),
               table([["Einstellung", "Bedeutung"],
                      ["Dateiformat", "Wie Original, JPEG, PNG, TIFF oder WebP"],
-                     ["Qualität", "Für JPEG, WebP und HEIC (empfohlen 92–95)"],
+                     ["Qualität", "Für JPEG und WebP (empfohlen 92–95)"],
                      ["Lange Kante begrenzen", "Fertiges Bild inkl. Rahmen höchstens N Pixel – nur verkleinern, nie "
                                                "vergrößern (z. B. 2048 px für Social Media)"],
                      ["Dateiname", "Vorlage mit {name}, {nr} (001, 002 …), {datum}; Standard „{name}_rahmen“"],
@@ -598,7 +598,7 @@ def build():
                      ["PNG", "✓ / ✓", "Transparenz, 16-Bit-Graustufen; Effekte (Ecken/Schatten)"],
                      ["WebP", "✓ / ✓", "auch animiert; Effekte möglich"],
                      ["GIF", "✓ / ✓", "animierte GIFs werden Bild für Bild gerahmt"],
-                     ["HEIC/HEIF", "✓ / ✓", "iPhone-Fotos"],
+                     ["HEIC/HEIF", "✓ / –", "iPhone-Fotos; nur Lesen – bei „Wie Original“ wird JPEG gespeichert"],
                      ["BMP, JPEG 2000", "✓ / ✓", "–"],
                      ["RAW (CR3, NEF …)", "– / –", "bitte vorher als TIFF oder JPEG exportieren"]],
                     [30 * mm, 26 * mm, 118 * mm]),
@@ -627,7 +627,7 @@ def build():
     story += [H1("7  Architektur"),
               P("FotoRahmen ist in Python 3.12 geschrieben. Die Oberfläche nutzt Tkinter/ttk (in Python enthalten), die "
                 "Bildverarbeitung Pillow, für 16-Bit-TIFF zusätzlich numpy, tifffile und imagecodecs, für HEIC "
-                "pillow-heif und für Drag &amp; Drop tkinterdnd2. PyInstaller verpackt alles zu einer EXE bzw. App."),
+                "pi-heif (HEIC nur lesen) und für Drag &amp; Drop tkinterdnd2. PyInstaller verpackt alles zu einer EXE bzw. App."),
               H2("Module"),
               module_diagram(),
               Spacer(1, 4),

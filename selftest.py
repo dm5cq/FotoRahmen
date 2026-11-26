@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Stefan J. Kaiser
 # Idee und Prompt: Stefan J. Kaiser
 # Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-# Lizenz: GNU GPL v3 – siehe Datei LICENSE
+# Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 # -----------------------------------------------------------------------------
 """Kurzer Selbsttest der Bildverarbeitung (wird auch beim automatischen Build ausgeführt).
 
@@ -49,7 +49,10 @@ def main():
     tifffile.imwrite(src / "g16.tif", np.asarray(s).astype(np.uint16) * 257, photometric="rgb")
     s.save(src / "h.tif", compression="tiff_lzw")
     if core.HEIF_OK:
-        s.save(src / "i.heic")
+        try:   # pi-heif kann HEIC nur lesen; Testdatei nur, wenn ein Encoder vorhanden ist
+            s.save(src / "i.heic")
+        except Exception:  # noqa: BLE001
+            pass
     s.save(src / "j.webp", save_all=True, append_images=[s.rotate(10)], duration=100)
     (src / "kaputt.jpg").write_bytes(b"kein Bild")
     before = {p.name: md5(p) for p in src.iterdir()}

@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Stefan J. Kaiser
 # Idee und Prompt: Stefan J. Kaiser
 # Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-# Lizenz: GNU GPL v3 – siehe Datei LICENSE
+# Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 # -----------------------------------------------------------------------------
 """Zentrale Programm-Informationen (Name, Version, Copyright).
 
@@ -19,7 +19,7 @@ AUTHOR = "Stefan J. Kaiser"
 COPYRIGHT = f"© 2026 {AUTHOR}"
 IDEA = f"Idee und Prompt: {AUTHOR}"
 IMPLEMENTATION = "Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026"
-LICENSE_NAME = "GNU General Public License v3 (Open Source)"
+LICENSE_NAME = "PolyForm Noncommercial 1.0.0 (nicht kommerziell)"
 
 ABOUT_TEXT = (
     f"{APP_NAME} {VERSION}\n"

@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Stefan J. Kaiser
 # Idee und Prompt: Stefan J. Kaiser
 # Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-# Lizenz: GNU GPL v3 – siehe Datei LICENSE
+# Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 # -----------------------------------------------------------------------------
 """Bildverarbeitung von FotoRahmen (ohne Oberfläche, auch einzeln nutzbar).
 
@@ -48,10 +48,10 @@ Image.MAX_IMAGE_PIXELS = None  # große Panoramen erlauben (lokales Werkzeug, ke
 LANCZOS = Image.Resampling.LANCZOS
 
 # --- optionale Bibliotheken ---------------------------------------------------
-try:  # HEIC/HEIF (z. B. iPhone-Fotos)
-    import pillow_heif
+try:  # HEIC/HEIF (z. B. iPhone-Fotos) – nur Lesen über pi-heif (ohne GPL-Encoder x265)
+    import pi_heif
 
-    pillow_heif.register_heif_opener()
+    pi_heif.register_heif_opener()
     HEIF_OK = True
 except Exception:  # pragma: no cover - fehlt nur in Minimal-Installationen
     HEIF_OK = False
@@ -81,6 +81,10 @@ EXT_TO_FMT = {
 }
 if HEIF_OK:
     EXT_TO_FMT.update({".heic": "HEIF", ".heif": "HEIF"})
+
+#: Formate, die nur gelesen werden. Bei „Wie Original“ wird stattdessen JPEG geschrieben.
+#: (HEIC wird über pi-heif nur dekodiert; ein HEIC-Encoder bräuchte das GPL-lizenzierte x265.)
+READ_ONLY_EXTS = frozenset({".heic", ".heif"})
 
 INPUT_EXTS = frozenset(EXT_TO_FMT)
 
@@ -1016,14 +1020,14 @@ def process_file(src: Path, dst: Path, settings: FrameSettings, quality: int = 9
     """Rahmen um ``src`` legen und als ``dst`` speichern.
 
     Das Ausgabeformat ergibt sich aus der Endung von ``dst``. ``quality`` gilt
-    für JPEG, WebP und HEIC. Rückgabe: Größe des Ergebnisses (Breite, Höhe).
+    für JPEG und WebP. Rückgabe: Größe des Ergebnisses (Breite, Höhe).
     Löst ``ImageReadError`` aus, wenn die Quelle nicht lesbar ist.
     """
     src, dst = Path(src), Path(dst)
     if src.resolve() == dst.resolve():
         raise ValueError("Ziel wäre die Originaldatei – abgebrochen")
     fmt = EXT_TO_FMT.get(dst.suffix.lower())
-    if fmt is None:
+    if fmt is None or dst.suffix.lower() in READ_ONLY_EXTS:
         raise ValueError(f"Ausgabeformat {dst.suffix} wird nicht unterstützt")
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(f".{dst.stem}{TMP_MARKER}{dst.suffix}")
@@ -1250,11 +1254,14 @@ def render_template(template: str, src: Path, number: int) -> str:
 
 
 def output_extension(src: Path, format_label: str) -> str:
-    """Dateiendung der Ausgabe (bei „Wie Original“ die der Quelle)."""
+    """Dateiendung der Ausgabe (bei „Wie Original“ die der Quelle, HEIC wird zu JPEG)."""
     ext = OUTPUT_FORMATS.get(format_label)
     if ext:
         return ext
-    return src.suffix if src.suffix.lower() in EXT_TO_FMT else ".png"
+    suffix = src.suffix.lower()
+    if suffix in READ_ONLY_EXTS:
+        return ".jpg"
+    return src.suffix if suffix in EXT_TO_FMT else ".png"
 
 
 @dataclass

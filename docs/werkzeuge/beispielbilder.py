@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 # -----------------------------------------------------------------------------
 """Erzeugt die Beispielfotos und die Vorher/Nachher-Beispiele für die Dokumentation.
 

@@ -8,7 +8,7 @@ Die Originale werden nur gelesen und **nie verändert**; alle Ergebnisse landen 
 ![Screenshot](docs/screenshot.png)
 
 > © 2026 **Stefan J. Kaiser** · Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-> Lizenz: [GNU GPL v3](LICENSE) – der Quellcode ist öffentlich.
+> Lizenz: [PolyForm Noncommercial 1.0.0](LICENSE) – der Quellcode ist öffentlich.
 
 ## Funktionen
 
@@ -45,7 +45,7 @@ Die Originale werden nur gelesen und **nie verändert**; alle Ergebnisse landen 
 | TIFF | **8 und 16 Bit** – 16-Bit-TIFFs bleiben verlustfrei 16 Bit (auch mit Text und Größenbegrenzung); Graustufen, RGB, RGBA, CMYK; mehrseitige TIFFs: Seite 1 |
 | PNG | inkl. Transparenz und 16-Bit-Graustufen |
 | GIF, WebP | auch **animiert** (Bild für Bild gerahmt) |
-| HEIC/HEIF | iPhone-Fotos |
+| HEIC/HEIF | iPhone-Fotos – **nur Lesen**; bei „Wie Original“ wird JPEG gespeichert |
 | BMP, JPEG 2000 | |
 
 RAW-Dateien (CR3, NEF, ARW …) werden nicht unterstützt – bitte vorher als TIFF oder JPEG exportieren.
@@ -102,4 +102,4 @@ Siehe [docs/ENTWICKLER.md](docs/ENTWICKLER.md#bauen). Kurz: Python 3.12 installi
 | [docs/ENTWICKLER.md](docs/ENTWICKLER.md) | Aufbau, Code-Referenz, Änderungen vornehmen, Design anpassen, Bauen, Testen |
 | [CHANGELOG.md](CHANGELOG.md) | Änderungen je Version |
 | [PROMPT.md](PROMPT.md) | Alle Prompts und der verbesserte Gesamt-Prompt |
-| [LICENSE](LICENSE) | GNU General Public License v3 |
+| [LICENSE](LICENSE) | PolyForm Noncommercial 1.0.0 |

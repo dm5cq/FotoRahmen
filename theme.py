@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Stefan J. Kaiser
 # Idee und Prompt: Stefan J. Kaiser
 # Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-# Lizenz: GNU GPL v3 – siehe Datei LICENSE
+# Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 # -----------------------------------------------------------------------------
 """Dunkles Erscheinungsbild im Stil von Capture One (Dark Mode).
 

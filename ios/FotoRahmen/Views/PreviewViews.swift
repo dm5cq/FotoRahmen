@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// FotoRahmen für iOS – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+// FotoRahmen für iOS – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 // Idee und Prompt: Stefan J. Kaiser · Umsetzung: Claude Opus 5.5 (Anthropic), 6. November 2026
 // -----------------------------------------------------------------------------
 //

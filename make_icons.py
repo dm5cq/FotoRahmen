@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: GPL v3
+# FotoRahmen – Copyright (c) 2026 Stefan J. Kaiser – Lizenz: PolyForm Noncommercial 1.0.0
 # -----------------------------------------------------------------------------
 """Erzeugt das App-Logo (Verlauf Orange -> Schwarz) in allen benötigten Formaten.
 

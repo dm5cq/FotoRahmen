@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Stefan J. Kaiser
 # Idee und Prompt: Stefan J. Kaiser
 # Umsetzung: Claude Opus 5.5 (Anthropic), 3.–4. November 2026
-# Lizenz: GNU GPL v3 – siehe Datei LICENSE
+# Lizenz: PolyForm Noncommercial 1.0.0 – siehe Datei LICENSE
 # -----------------------------------------------------------------------------
 """FotoRahmen – Oberfläche (Tkinter, dunkles Design im Stil von Capture One).
 
@@ -660,7 +660,7 @@ class App:
                                      state="readonly", width=22))
         cb.grid(row=1, column=1, sticky="w", pady=3)
         cb.bind("<<ComboboxSelected>>", lambda e: (self.refresh_names(), self.on_settings_changed()))
-        self._number_row(box, 2, "Qualität", "quality", "JPEG / WebP / HEIC (92–95 empfohlen)", 50, 100, 1)
+        self._number_row(box, 2, "Qualität", "quality", "JPEG / WebP (92–95 empfohlen)", 50, 100, 1)
 
         self._section(box, 3, "Größe")
         f = ttk.Frame(box)

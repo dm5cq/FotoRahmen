@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## Lizenzwechsel – 26.11.2026
+
+- **Lizenz: PolyForm Noncommercial 1.0.0** (vorher GNU GPL v3) – kostenlos für nicht kommerzielle Nutzung, kommerzielle Nutzung nur mit schriftlicher Erlaubnis. Dokumentation und Bilder: CC BY-NC-SA 4.0.
+- HEIC/HEIF wird über **pi-heif** nur noch gelesen (ohne den GPL-Encoder x265); bei „Wie Original“ wird aus HEIC ein JPEG.
+
 ## 2.0.0 – 2026-11-19 (GitHub)
 
 - Quellcode (Desktop und iOS) ausgepackt im Repository `dm5cq/FotoRahmen`; alte Stände, ZIP- und EXE-Dateien entfernt (bleiben in der Git-Historie abrufbar).
